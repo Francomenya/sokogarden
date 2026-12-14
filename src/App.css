@@ -14,8 +14,8 @@
 }
 
 .App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+  background-color: #0aca23;
+  min-height: 10vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -35,4 +35,28 @@
   to {
     transform: rotate(360deg);
   }
+}
+.myheading {
+  color: #1f4d3a;
+  font-weight: 700;
+  background: linear-gradient(90deg, #1f4d3a 40%, #f6e7b0 50%, #1f4d3a 60%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rise-in 0.8s ease-out both, shimmer 3s ease-in-out 0.8s infinite;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); letter-spacing: 6px; }
+  to   { opacity: 1; transform: translateY(0) scale(1); letter-spacing: normal; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .myheading { animation: none; }
 }

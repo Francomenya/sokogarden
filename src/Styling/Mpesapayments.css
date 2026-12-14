@@ -1,0 +1,186 @@
+.pay-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.pay-card {
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border-radius: 16px;
+  border-top: 5px solid #4caf50;
+  box-shadow: 0 10px 30px rgba(31, 77, 58, 0.15);
+  padding: 2rem;
+  animation: card-rise 0.7s ease-out both;
+}
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.pay-title {
+  color: #1f4d3a;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+
+.pay-subtitle {
+  color: #6b7f74;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Inputs appear one after another */
+.pay-input {
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid #d8e4dc;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  animation: field-in 0.5s ease-out both;
+}
+
+.pay-input { animation-delay: 0.4s; }
+
+@keyframes field-in {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.pay-input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+  transform: scale(1.02);
+}
+
+.pay-btn {
+  background: #1f4d3a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem;
+  font-weight: 600;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.pay-btn:hover:not(:disabled) {
+  background: #4caf50;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(76, 175, 80, 0.35);
+}
+
+.pay-btn:disabled {
+  opacity: 0.75;
+}
+
+/* Small spinner shown while signing up */
+.pay-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  vertical-align: -3px;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.pay-msg {
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  animation: msg-pop 0.4s ease-out;
+}
+
+.pay-msg.success { background: #e6f4ea; color: #1e6b34; }
+.pay-msg.error   { background: #fdecea; color: #a12a1f; animation: msg-pop 0.4s ease-out, shake 0.4s ease-in-out; }
+
+@keyframes msg-pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.pay-footer {
+  text-align: center;
+  margin-top: 1.2rem;
+  margin-bottom: 0;
+  color: #6b7f74;
+}
+
+.pay-footer a {
+  color: #1f4d3a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pay-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pay-card, .pay-input, .pay-btn, .pay-msg, .pay-spinner, .pay-summary {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+/* Order summary */
+.pay-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #f3faf5;
+  border-radius: 12px;
+  padding: 0.8rem;
+  margin-bottom: 1.5rem;
+  animation: field-in 0.5s ease-out 0.25s both;
+}
+
+.pay-summary img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.pay-summary-name {
+  color: #1f4d3a;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pay-summary-price {
+  color: #2e7d32;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pay-hint {
+  color: #6b7f74;
+  font-size: 0.85rem;
+  margin: -0.5rem 0 1.2rem;
+}
+
+.pay-btn {
+  background: #4caf50;
+}
+
+.pay-empty {
+  text-align: center;
+}
