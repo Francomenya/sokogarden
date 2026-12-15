@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
+import { useCart } from '../Context/CartContext';
 
 const styles = `
   .soko-nav {
@@ -104,6 +105,24 @@ const styles = `
     to   { opacity: 1; transform: translateY(0); }
   }
 
+  .soko-badge {
+    display: inline-block;
+    background: #f6e7b0;
+    color: #1f4d3a;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 0.05rem 0.5rem;
+    margin-left: 0.3rem;
+    animation: soko-pop 0.35s ease-out;
+  }
+
+  @keyframes soko-pop {
+    0% { transform: scale(0.5); }
+    70% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
   .soko-toggler {
     border-color: #f6e7b0 !important;
   }
@@ -151,7 +170,7 @@ const styles = `
 
   @media (prefers-reduced-motion: reduce) {
     .soko-nav, .soko-leaf, .soko-link, .soko-link::after,
-    .soko-pay, .soko-collapse, .soko-user, .soko-signout {
+    .soko-pay, .soko-collapse, .soko-user, .soko-signout, .soko-badge {
       animation: none;
       transition: none;
     }
@@ -161,6 +180,7 @@ const styles = `
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const { cartCount } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const close = () => setOpen(false);
@@ -218,6 +238,14 @@ function Navbar() {
               <li className="nav-item">
                 <NavLink to="/addproducts" className={linkClass} onClick={close}>
                   Add product
+                </NavLink>
+              </li>
+              <li className="nav-item">
+                <NavLink to="/cart" className={linkClass} onClick={close}>
+                  🛒 Cart
+                  {cartCount > 0 && (
+                    <span className="soko-badge" key={cartCount}>{cartCount}</span>
+                  )}
                 </NavLink>
               </li>
               {!user && (

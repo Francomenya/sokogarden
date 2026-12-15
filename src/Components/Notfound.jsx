@@ -1,7 +1,9 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Notfound = () => {
+  const navigate = useNavigate();
   return (
     <>
       <div className="notfound-container">
@@ -40,14 +42,14 @@ const Notfound = () => {
             <div className="notfound-actions">
               <button
                 className="home-btn"
-                onClick={() => window.location.href = '/'}
+                onClick={() => navigate('/')}
               >
                 <span>←</span> Back to Home
               </button>
 
               <button
                 className="back-btn"
-                onClick={() => window.history.back()}
+                onClick={() => navigate(-1)}
               >
                 Go Back
               </button>
@@ -66,7 +68,7 @@ const Notfound = () => {
         }
 
         .notfound-container {
-          min-height: 100vh;
+          min-height: 75vh;
           width: 100%;
           display: flex;
           align-items: center;
@@ -76,9 +78,9 @@ const Notfound = () => {
           overflow: hidden;
           background: linear-gradient(
             135deg,
-            #f8fafc 0%,
-            #eef4ff 50%,
-            #f5f3ff 100%
+            #f6faf7 0%,
+            #eef7f0 50%,
+            #f3faf5 100%
           );
           font-family: 'Inter', 'Segoe UI', sans-serif;
         }
@@ -107,20 +109,20 @@ const Notfound = () => {
           font-weight: 900;
           line-height: 1;
           letter-spacing: -12px;
-          color: #2563eb;
-          text-shadow: 5px 8px 0px rgba(37, 99, 235, 0.08);
+          color: #1f4d3a;
+          text-shadow: 5px 8px 0px rgba(31, 77, 58, 0.08);
         }
 
         .zero {
           width: clamp(100px, 18vw, 165px);
           height: clamp(100px, 18vw, 165px);
-          border: 15px solid #60a5fa;
+          border: 15px solid #4caf50;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
           background: white;
-          box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+          box-shadow: 0 15px 35px rgba(31, 77, 58, 0.15);
           animation: rotate 8s linear infinite;
         }
 
@@ -131,7 +133,7 @@ const Notfound = () => {
           display: flex;
           justify-content: center;
           align-items: center;
-          color: #2563eb;
+          color: #1f4d3a;
           font-size: 65px;
           letter-spacing: 0;
           font-weight: 800;
@@ -165,8 +167,8 @@ const Notfound = () => {
 
         .error-label {
           display: inline-block;
-          background: #dbeafe;
-          color: #2563eb;
+          background: #e6f4ea;
+          color: #1f4d3a;
           padding: 7px 18px;
           border-radius: 30px;
           font-size: 12px;
@@ -178,7 +180,7 @@ const Notfound = () => {
         .notfound-text h1 {
           font-size: clamp(26px, 5vw, 38px);
           font-weight: 800;
-          color: #172554;
+          color: #1f4d3a;
           margin: 0 0 15px;
         }
 
@@ -209,16 +211,16 @@ const Notfound = () => {
         }
 
         .home-btn {
-          background: #2563eb;
+          background: #1f4d3a;
           color: white;
-          border: 1px solid #2563eb;
-          box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+          border: 1px solid #1f4d3a;
+          box-shadow: 0 5px 15px rgba(31, 77, 58, 0.2);
         }
 
         .home-btn:hover {
-          background: #1d4ed8;
+          background: #163a2b;
           transform: translateY(-4px);
-          box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+          box-shadow: 0 8px 20px rgba(31, 77, 58, 0.3);
         }
 
         .home-btn span {
@@ -246,7 +248,7 @@ const Notfound = () => {
         .bg-circle {
           position: absolute;
           border-radius: 50%;
-          background: rgba(96, 165, 250, 0.12);
+          background: rgba(76, 175, 80, 0.12);
           animation: pulse 5s ease-in-out infinite;
         }
 

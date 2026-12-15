@@ -1,0 +1,92 @@
+.cart-page { padding: 2rem 0 1rem; }
+
+.cart-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.5rem;
+}
+.cart-title { color: #1f4d3a; font-weight: 700; margin: 0; }
+.cart-title span { color: #6b7f74; font-weight: 400; font-size: 1rem; }
+
+.cart-clear {
+  background: transparent; border: 1.5px solid #c9d8ce; color: #6b7f74;
+  border-radius: 20px; padding: 0.3rem 1rem; font-size: 0.9rem;
+  transition: all 0.25s ease;
+}
+.cart-clear:hover { border-color: #c0392b; color: #c0392b; }
+
+.cart-row {
+  display: flex; align-items: center; gap: 1rem;
+  background: #fff; border-radius: 14px; padding: 0.8rem 1rem; margin-bottom: 1rem;
+  box-shadow: 0 4px 14px rgba(31, 77, 58, 0.1);
+  animation: cart-in 0.5s ease-out both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cart-row:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(31, 77, 58, 0.16); }
+
+@keyframes cart-in {
+  from { opacity: 0; transform: translateX(-25px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.cart-img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; }
+.cart-info { flex: 1; text-align: left; min-width: 0; }
+.cart-info h5 { color: #1f4d3a; font-weight: 600; margin: 0 0 0.2rem; font-size: 1.05rem; }
+.cart-unit { color: #6b7f74; font-size: 0.85rem; margin: 0; }
+
+.cart-qty {
+  display: flex; align-items: center; background: #f3faf5; border-radius: 30px; padding: 0.15rem;
+}
+.cart-qty button {
+  width: 30px; height: 30px; border: none; border-radius: 50%;
+  background: #1f4d3a; color: #fff; font-size: 1.1rem; line-height: 1;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.cart-qty button:hover:not(:disabled) { background: #4caf50; transform: scale(1.1); }
+.cart-qty button:disabled { background: #b9d3c2; }
+.cart-qty span { min-width: 34px; text-align: center; font-weight: 600; color: #1f4d3a; }
+
+.cart-line { min-width: 100px; text-align: right; font-weight: 700; color: #2e7d32; }
+
+.cart-remove {
+  border: none; background: #fdecea; color: #a12a1f; width: 30px; height: 30px;
+  border-radius: 50%; font-size: 0.8rem; transition: all 0.2s ease;
+}
+.cart-remove:hover { background: #c0392b; color: #fff; transform: rotate(90deg); }
+
+.cart-summary {
+  background: #fff; border-radius: 16px; padding: 1.5rem; position: sticky; top: 90px;
+  border-top: 5px solid #4caf50; box-shadow: 0 8px 24px rgba(31, 77, 58, 0.14);
+  animation: cart-in 0.6s ease-out 0.2s both;
+}
+.cart-summary h5 { color: #1f4d3a; font-weight: 700; margin-bottom: 1rem; }
+.cart-sum-row { display: flex; justify-content: space-between; margin-bottom: 0.6rem; color: #55685d; }
+.cart-sum-row.total {
+  border-top: 1px dashed #c9d8ce; padding-top: 0.8rem; margin: 0.8rem 0 1.2rem;
+  font-weight: 700; font-size: 1.15rem; color: #1f4d3a;
+}
+
+.cart-primary {
+  background: #1f4d3a; color: #fff; border: none; border-radius: 10px;
+  padding: 0.75rem 1.5rem; font-weight: 600;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+.cart-primary:hover { background: #4caf50; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 15px rgba(76, 175, 80, 0.35); }
+
+.cart-continue { display: block; margin-top: 1rem; color: #1f4d3a; font-weight: 600; text-decoration: none; }
+.cart-continue:hover { text-decoration: underline; }
+
+.cart-empty { text-align: center; padding: 4rem 1rem; color: #6b7f74; animation: cart-in 0.6s ease-out both; }
+.cart-empty h3 { color: #1f4d3a; font-weight: 700; }
+.cart-empty-icon { font-size: 4.5rem; animation: cart-bob 2.5s ease-in-out infinite; }
+@keyframes cart-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+@media (max-width: 575px) {
+  .cart-row { flex-wrap: wrap; }
+  .cart-info { flex-basis: calc(100% - 100px); }
+  .cart-line { text-align: left; flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-row, .cart-summary, .cart-empty, .cart-empty-icon { animation: none; }
+  .cart-row, .cart-remove, .cart-qty button, .cart-primary { transition: none; }
+}
